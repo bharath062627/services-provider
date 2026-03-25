@@ -1,0 +1,5 @@
+{
+  "name": "Local Service Finder",
+  "description": "A platform to find and connect with trusted local service providers like electricians, plumbers, and carpenters in real time.",
+  "requestFramePermissions": ["geolocation"]
+}

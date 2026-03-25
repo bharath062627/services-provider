@@ -1,0 +1,67 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "name": { "type": "string", "description": "Full name" },
+        "email": { "type": "string", "format": "email", "description": "Email address" },
+        "role": { "type": "string", "enum": ["client", "admin", "provider"], "description": "User role" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Account creation timestamp" }
+      },
+      "required": ["uid", "name", "email", "role"]
+    },
+    "Provider": {
+      "title": "Provider",
+      "description": "Service provider details",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Provider ID" },
+        "name": { "type": "string", "description": "Full name" },
+        "service": { "type": "string", "description": "Service type (e.g., electrician)" },
+        "rating": { "type": "number", "description": "Average rating" },
+        "lat": { "type": "number", "description": "Latitude" },
+        "lng": { "type": "number", "description": "Longitude" },
+        "price": { "type": "number", "description": "Hourly price" }
+      },
+      "required": ["id", "name", "service", "rating", "lat", "lng", "price"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Service booking record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Booking ID" },
+        "userEmail": { "type": "string", "format": "email", "description": "User email" },
+        "serviceType": { "type": "string", "description": "Type of service" },
+        "providerId": { "type": "string", "description": "ID of the provider" },
+        "providerName": { "type": "string", "description": "Name of the provider" },
+        "date": { "type": "string", "description": "Booking date" },
+        "time": { "type": "string", "description": "Booking time" },
+        "details": { "type": "string", "description": "Problem details" },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Cancelled"], "description": "Booking status" },
+        "paymentStatus": { "type": "string", "enum": ["Unpaid", "Paid"], "description": "Payment status" },
+        "customerLat": { "type": "number", "description": "Customer's latitude" },
+        "customerLng": { "type": "number", "description": "Customer's longitude" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["id", "userEmail", "serviceType", "providerId", "date", "time", "status", "paymentStatus"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "providers/{providerId}": {
+      "schema": "Provider",
+      "description": "Service providers"
+    },
+    "bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Service bookings"
+    }
+  }
+}

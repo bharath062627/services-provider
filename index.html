@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#2563eb" />
+    <title>ServiceConnect - Trusted Local Pros</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+      :root { font-family: 'Inter', sans-serif; }
+      #google_translate_element, .goog-te-banner-frame, .goog-te-balloon-frame, .goog-te-menu-value { display: none !important; }
+      body { top: 0 !important; position: static !important; }
+      .skiptranslate { display: none !important; }
+    </style>
+    <!-- Google AdSense - Placeholder for Production -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- Hidden element for Google Translate - Must be outside root to avoid React conflicts -->
+    <div id="google_translate_element" style="position:fixed; bottom:-100px; right:-100px; opacity:0;"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script type="text/javascript">
+      function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+          pageLanguage: 'en',
+          includedLanguages: 'en,kn,hi,te,ta,mr,ur,ml,bn,pa,gu'
+        }, 'google_translate_element');
+        
+        // Also init for mobile if the element exists
+        if (document.getElementById('google_translate_mobile')) {
+          new google.translate.TranslateElement({
+            pageLanguage: 'en',
+            includedLanguages: 'en,kn,hi,te,ta,mr,ur,ml,bn,pa,gu'
+          }, 'google_translate_mobile');
+        }
+      }
+    </script>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  </body>
+</html>
+
